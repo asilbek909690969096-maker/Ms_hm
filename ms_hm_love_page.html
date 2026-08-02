@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms Hm 💌</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  font-family:Arial,sans-serif; color:#fff; overflow:hidden;
+  background:linear-gradient(135deg,#17112b,#301b3d,#162447);
+}
+.card{
+  width:min(92%,420px); padding:34px 25px; text-align:center; border-radius:28px;
+  background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 20px 60px rgba(0,0,0,.35); backdrop-filter:blur(14px);
+}
+h1{font-size:30px;margin:0 0 15px}
+p{font-size:17px;line-height:1.65;color:#eee}
+button{
+  border:0; border-radius:999px; padding:14px 24px; margin-top:15px;
+  font-size:16px; font-weight:bold; cursor:pointer; color:#32152f;
+  background:#ffd6e7; box-shadow:0 8px 25px rgba(255,130,180,.25);
+}
+button:hover{transform:scale(1.03)}
+.hidden{display:none}
+.heart{font-size:52px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.float{position:fixed;bottom:-30px;animation:up 7s linear infinite;opacity:.55}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small{font-size:13px;color:#cfc7d8;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <section id="s1">
+    <div class="heart">💌</div>
+    <h1>Ms Hm...</h1>
+    <p>Senga kichkina sirim bor. Lekin uni birdaniga aytmayman 😏</p>
+    <button onclick="next(1)">Boshlaymiz →</button>
+  </section>
+
+  <section id="s2" class="hidden">
+    <h1>Bir savol 👀</h1>
+    <p>Ba'zan bir inson bilan oddiy suhbat ham kunning eng yoqimli qismiga aylanishi mumkinmi?</p>
+    <button onclick="next(2)">Ha, mumkin ❤️</button>
+  </section>
+
+  <section id="s3" class="hidden">
+    <h1>Unda yana bittasi...</h1>
+    <p>Agar kimdir seni ko‘p o‘ylasa, buni sezishing mumkin deb o‘ylaysanmi? 😊</p>
+    <button onclick="next(3)">Davom etish →</button>
+  </section>
+
+  <section id="s4" class="hidden">
+    <h1>Endi eng muhim joyi ❤️</h1>
+    <p>Men bu sahifani shunchaki bekorga tayyorlamadim. Oxirgi tugmani bosishdan oldin bir oz o‘ylab ko‘r...</p>
+    <button onclick="next(4)">Maktubni ochish 💌</button>
+  </section>
+
+  <section id="s5" class="hidden">
+    <div class="heart">❤️</div>
+    <h1>Ms Hm, bu sen uchun.</h1>
+    <p>
+      Balki bu gaplarni aytishim biroz g‘alati tuyular.<br><br>
+      Lekin rostini aytsam, sen menga yoqasan.
+      Sen bilan gaplashish, seni o‘ylash va seni yaxshiroq tanish menga yoqimli.
+      Shuning uchun bu kichkina sahifani aynan sen uchun tayyorladim. ❤️
+      <br><br>
+      Javobing qanday bo‘lishidan qat’i nazar, hech bo‘lmaganda bu gaplarni samimiy aytganimni bilib qo‘y.
+    </p>
+    <div class="small">— Bir sirini aytishga jur'at qilgan insondan 💫</div>
+  </section>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("s"+n).classList.add("hidden");
+  document.getElementById("s"+(n+1)).classList.remove("hidden");
+}
+for(let i=0;i<18;i++){
+  const x=document.createElement("div");
+  x.className="float";
+  x.textContent=Math.random()>.5?"❤️":"✨";
+  x.style.left=Math.random()*100+"vw";
+  x.style.fontSize=(14+Math.random()*22)+"px";
+  x.style.animationDelay=Math.random()*6+"s";
+  document.body.appendChild(x);
+}
+</script>
+</body>
+</html>
